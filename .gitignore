@@ -1,0 +1,19 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+
+# Model weights
+weights/*.pth
+weights/*.pt
+
+# Datasets and generated results
+data/
+results/
+
+# Environment
+.env
