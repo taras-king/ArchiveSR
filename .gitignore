@@ -1,19 +1,11 @@
-
-# Python
 .venv/
 __pycache__/
 *.pyc
-
-# IDE
 .vscode/
+.idea/
+.env
 
-# Model weights
-weights/*.pth
-weights/*.pt
-
-# Datasets and generated results
 data/
 results/
-
-# Environment
-.env
+weights/*.pt
+weights/*.pth
