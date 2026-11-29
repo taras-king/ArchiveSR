@@ -27,8 +27,9 @@ python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/
 python -m pip install -r requirements.txt
 ```
 
-Файл навчених ваг SRGAN.pt необхідно розмістити
-у папці weights/.
+Завантажте [ваги SRGAN.pt](https://drive.google.com/file/d/1-HmcV5X94u411HRa-KEMcGhAO1OXAjAc/view)
+у папку `weights/`. Генератор SRGAN має 16 залишкових блоків і масштабує
+зображення у 4 рази за кожною віссю. За відсутності CUDA використовується CPU.
 
 ## Запуск програми
 
@@ -36,23 +37,32 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
+Запускайте команди з кореня проєкту. Для контрольного прикладу завантажте
+`data/archive/photo.jpg` (960×661), виберіть «Порівняти всі методи» й
+натисніть «Збільшити роздільну здатність». Для кожного методу з’явиться
+результат 3840×2644 з можливістю завантажити PNG. Підтримуються JPG, JPEG і PNG
+з розміром до 1024 пікселів за кожною віссю.
+
 ## Експериментальне дослідження
 
 Дослідження проведено на 30 фотографіях із використанням
 гаусівського шуму з рівнями 0, 5, 15 та 25.
 
-Підготовка даних, запуск дослідження та побудова графіків:
+Для підготовки даних розпакуйте
+[sample-data.zip](https://data.labs.loc.gov/free-to-use/sample-data.zip) у
+`data/sample/`. Файл метаданих має бути за шляхом
+`data/sample/ftu/sample-data/metadata.csv`.
+
+Підготуйте дані, запишіть новий експеримент в окремий каталог і побудуйте графіки:
 
 ```cmd
 python -m experiments.prepare_dataset
-python -m experiments.evaluate
-python -m experiments.plot_results
+python -m experiments.evaluate results/run-01
+python -m experiments.plot_results results/run-01
 ```
 
-Для підготовки даних архів sample-data.zip необхідно
-попередньо розпакувати в data/sample/.
-
-Результати зберігаються у папці results/.
+Підготовку даних можна пропустити, якщо `data/test/` уже містить тестові PNG.
+Скрипт оцінювання зупиняється, якщо у вибраному каталозі вже є CSV експерименту.
 
 ## Джерела
 
