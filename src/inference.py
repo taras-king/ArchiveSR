@@ -2,19 +2,15 @@ import torch
 import numpy as np
 from PIL import Image
 
-from src.model import Generator
+from src.model import build_generator, forward
 
 
 def load_model():
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    model = Generator()
+    model = build_generator()
 
-    weights = torch.load(
-        "weights/SRGAN.pt",
-        map_location="cpu",
-        weights_only=True
-    )
+    weights = torch.load("weights/SRGAN.pt", map_location="cpu", weights_only=True)
 
     model.load_state_dict(weights)
     model.to(device)
@@ -36,7 +32,7 @@ def upscale_srgan(image, model):
 
     # Run neural network
     with torch.inference_mode():
-        output = model(tensor)
+        output = forward(model, tensor)
 
     # Convert tensor to image
     output = output.squeeze(0)
