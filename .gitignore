@@ -4,8 +4,3 @@ __pycache__/
 .vscode/
 .idea/
 .env
-
-data/
-results/
-weights/*.pt
-weights/*.pth
